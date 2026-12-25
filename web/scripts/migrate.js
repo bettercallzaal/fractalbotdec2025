@@ -1,7 +1,12 @@
 const { neon } = require('@neondatabase/serverless');
 
-// Use the DATABASE_URL directly
-const DATABASE_URL = 'postgresql://neondb_owner:npg_eyICRwz1S0or@ep-raspy-glitter-aeiaae3n-pooler.c-2.us-east-2.aws.neon.tech/neondb?sslmode=require';
+// Read DATABASE_URL from the environment
+const DATABASE_URL = process.env.DATABASE_URL;
+
+if (!DATABASE_URL) {
+  console.error('DATABASE_URL environment variable is required');
+  process.exit(1);
+}
 
 console.log('🔍 Using DATABASE_URL for migration...');
 const sql = neon(DATABASE_URL);
